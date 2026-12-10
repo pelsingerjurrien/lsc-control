@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10151d"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>LSC Control</title>
+</head>
+<body>
+<header><div class="brand"><div class="logo">◉</div><div><b>LSC Control</b><small>Lokale camerabediening</small></div></div><span class="pill" id="status"><i></i> Niet verbonden</span></header>
+<main>
+<section class="hero"><div><p class="eyebrow">CAMERA OVERZICHT</p><h1>Mijn camera</h1><p class="muted">Bedien en bekijk je camera op je eigen netwerk.</p></div><button class="ghost" id="settingsOpen">⚙ Instellingen</button></section>
+<section class="panel video-panel">
+ <div class="video-top"><b>Livebeeld</b><span class="tag" id="liveTag">OFFLINE</span></div>
+ <div class="screen" id="screen"><div class="screen-content"><div class="camera-icon">◉</div><b>Geen camerabeeld</b><span>Vul een compatibele stream-URL in bij Instellingen.</span></div><video id="video" playsinline muted controls hidden></video><img id="mjpeg" alt="Live camerabeeld" hidden></div>
+ <div class="video-actions"><button class="primary" id="connect">Verbinden</button><button class="secondary" id="fullscreen">⛶ Volledig scherm</button></div>
+ <p class="hint">Deze webapp kan alleen streams tonen die Safari ondersteunt (bijv. HLS of MJPEG). Een RTSP-camera heeft meestal een lokale bridge nodig.</p>
+</section>
+<div class="grid">
+<section class="panel"><div class="panel-head"><h2>Camera bedienen</h2><span class="muted tiny">PTZ</span></div>
+ <div class="ptz"><span></span><button data-dir="up" aria-label="Omhoog">▲</button><span></span><button data-dir="left" aria-label="Links">◀</button><button class="center" id="stop">●</button><button data-dir="right" aria-label="Rechts">▶</button><span></span><button data-dir="down" aria-label="Omlaag">▼</button><span></span></div>
+ <p class="hint">PTZ werkt pas wanneer een compatibele lokale camera-bridge is ingesteld.</p>
+</section>
+<section class="panel"><div class="panel-head"><h2>Bewegingsdetectie</h2><span class="tag" id="motionState">UIT</span></div>
+ <label class="switch-row"><span><b>Detectie inschakelen</b><small>Alleen actief zolang deze pagina open is.</small></span><input type="checkbox" id="motion"></label>
+ <label class="field"><span>Gevoeligheid</span><select id="sensitivity"><option value="low">Laag</option><option value="medium" selected>Normaal</option><option value="high">Hoog</option></select></label>
+ <label class="switch-row"><span><b>Opnemen bij beweging</b><small>Browseropname als de stream opname ondersteunt.</small></span><input type="checkbox" id="recordOnMotion"></label>
+ <label class="switch-row"><span><b>Meldingen op deze iPhone</b><small>Toon een melding bij beweging zolang de app actief is.</small></span><input type="checkbox" id="notifications"></label>
+ <button class="secondary" id="enableNotifications" style="width:100%;margin-top:12px">🔔 Meldingen toestaan</button>
+ <p class="hint">Voor meldingen wanneer de app volledig gesloten is, is een pushserver met camera-/bridgekoppeling nodig. Alleen toestemming geven is daarvoor niet genoeg.</p>
+</section>
+</div>
+<section class="panel"><div class="panel-head"><h2>Opnames</h2><button class="text-btn" id="clearClips">Wissen</button></div><div id="clips" class="clips"><p class="muted">Nog geen opnames in deze sessie.</p></div><p class="hint">Op iPhone: open een opgenomen clip en kies Deel → Bewaar video om hem in Foto's te zetten. Automatisch opnemen terwijl de app op de achtergrond staat wordt door iOS niet gegarandeerd.</p></section>
+</main>
+<footer>LSC Control · Lokale prototype-app <span>Geen cloudaccount vereist</span></footer>
+<dialog id="settings">
+<form method="dialog" id="settingsForm"><div class="dialog-head"><div><p class="eyebrow">VERBINDING</p><h2>Camera-instellingen</h2></div><button class="close" value="cancel" aria-label="Sluiten">×</button></div>
+<label class="field"><span>Streamtype</span><select id="streamType"><option value="hls">HLS (.m3u8)</option><option value="mjpeg">MJPEG (HTTP)</option></select></label>
+<label class="field"><span>Stream-URL</span><input id="streamUrl" type="url" placeholder="http://192.168.1.50:8080/stream.mjpg" autocomplete="off"></label>
+<label class="field"><span>Lokale bridge-API URL (optioneel)</span><input id="bridgeUrl" type="url" placeholder="http://192.168.1.50:8081"></label>
+<p class="hint">Gebruik alleen gegevens van je eigen camera/netwerk. Bewaar geen camera-wachtwoord in een gedeelde URL.</p>
+<div class="dialog-actions"><button class="secondary" value="cancel">Annuleren</button><button class="primary" id="saveSettings" value="save">Opslaan</button></div>
+</form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>

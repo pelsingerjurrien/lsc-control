@@ -1,0 +1,9 @@
+{
+  "name": "LSC Control",
+  "short_name": "LSC Control",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d1219",
+  "theme_color": "#10151d",
+  "icons": []
+}
